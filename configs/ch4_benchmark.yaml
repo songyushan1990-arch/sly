@@ -1,0 +1,70 @@
+seed: 42
+repeats: 3
+baselines:
+  - local_only
+  - zero_imputation_fedavg
+  - fedavg
+  - fedprox
+  - fedavg_ft
+  - fedmcpa
+
+runtime:
+  device: auto
+  output_dir: outputs/benchmark
+
+modalities:
+  vibration: 2048
+  current: 2048
+
+data:
+  source: synthetic
+  dataset_name: synthetic_bearing_benchmark
+  centralized_npz: ""
+  sampling_frequency_khz: 12.0
+  train_ratio: 0.8
+  dirichlet_alpha: 0.5
+  num_classes: 4
+  synthetic_total_samples: 3600
+  noise_scale: 0.2
+  domain_shift_scale: 0.15
+
+nodes:
+  - client_id: node1
+    modalities: [vibration, current]
+  - client_id: node2
+    modalities: [vibration, current]
+  - client_id: node3
+    modalities: [vibration, current]
+  - client_id: node4
+    modalities: [vibration]
+  - client_id: node5
+    modalities: [current]
+  - client_id: node6
+    modalities: [current]
+
+model:
+  encoder_channels: [32, 64, 128]
+  encoder_kernel_sizes: [64, 32, 16]
+  latent_dim: 128
+  generator_hidden_dims: [256, 128, 128]
+  fusion_dim: 128
+  dropout: 0.1
+  num_classes: 4
+
+training:
+  rounds: 100
+  local_epochs: 2
+  finetune_epochs: 2
+  batch_size: 64
+  optimizer: sgd
+  client_lr: 0.01
+  server_lr: 0.001
+  momentum: 0.9
+  weight_decay: 0.0001
+  lambda_reg: 0.1
+  delta_align: 0.5
+  alpha_completion: 0.1
+  prox_mu: 0.01
+  alignment_steps: 5
+  alignment_samples: 128
+  covariance_eps: 0.0001

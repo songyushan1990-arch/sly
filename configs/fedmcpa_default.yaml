@@ -1,0 +1,42 @@
+seed: 42
+
+runtime:
+  device: auto
+  output_dir: outputs
+
+modalities:
+  vibration: 256
+  current: 256
+
+model:
+  latent_dim: 64
+  encoder_hidden_dims: [256, 128]
+  generator_hidden_dims: [128, 128]
+  fusion_hidden_dims: [128]
+  dropout: 0.1
+  num_classes: 4
+
+federated:
+  rounds: 5
+  local_epochs: 2
+  batch_size: 32
+  client_lr: 0.001
+  server_lr: 0.005
+  weight_decay: 0.0001
+  lambda_reg: 0.001
+  delta_align: 0.05
+  alpha_completion: 0.5
+  alignment_steps: 12
+  alignment_samples: 128
+  covariance_eps: 0.0001
+
+data:
+  processed_root: data/processed/clients
+  use_synthetic: true
+  synthetic:
+    num_clients: 8
+    samples_per_client: 240
+    num_classes: 4
+    full_client_ratio: 0.5
+    domain_shift_scale: 0.8
+    noise_scale: 0.35
